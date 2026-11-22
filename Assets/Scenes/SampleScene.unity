@@ -950,7 +950,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rb: {fileID: 1533599638}
-  speed: 3
+  speed: 4
   score: {fileID: 90542253}
   paddle: {fileID: 514572216}
   grid: {fileID: 1505257482}
