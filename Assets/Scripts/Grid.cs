@@ -1,12 +1,12 @@
-using UnityEngine; 
 using System.Collections.Generic;
+using UnityEngine;
 
 public class Grid : MonoBehaviour
 {
     public GameObject block;
     public float spacing;
-    public List<GameObject> blocks =  new List<GameObject>();
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public List<GameObject> blocks = new List<GameObject>();
+
     void Start()
     {
         CreateGrid();
@@ -14,16 +14,36 @@ public class Grid : MonoBehaviour
 
     public void CreateGrid()
     {
-        for (int i=0;i<blocks.Count;i++){
-            Destroy(blocks[i]);
-            blocks.Remove(blocks[i]);
+        foreach (GameObject b in blocks)
+        {
+            if (b != null)
+            {
+                Destroy(b);
+            }
         }
-        for (int x=0; x<6;x++){
-            for(int y=0; y<3;y++){
-                GameObject obj=Instantiate(block, new Vector2(x*spacing,y*spacing), Quaternion.identity, transform);
-                obj.transform.localPosition= new Vector2(x*spacing, y*spacing);
+        blocks.Clear();
+
+        for (int x = 0; x < 6; x++)
+        {
+            for (int y = 0; y < 3; y++)
+            {
+                GameObject obj = Instantiate(block, Vector2.zero, Quaternion.identity, transform);
+                obj.transform.localPosition = new Vector2(x * spacing, y * spacing);
                 blocks.Add(obj);
             }
         }
+    }
+
+    public int ActiveBlockCount()
+    {
+        int count = 0;
+        foreach (GameObject b in blocks)
+        {
+            if (b != null)
+            {
+                count++;
+            }
+        }
+        return count;
     }
 }

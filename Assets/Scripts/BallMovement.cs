@@ -1,4 +1,4 @@
-using UnityEngine; 
+using UnityEngine;
 
 public class BallMovement : MonoBehaviour
 {
@@ -7,39 +7,87 @@ public class BallMovement : MonoBehaviour
     public Score score;
     public Transform paddle;
     public Grid grid;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private Vector3 initialScale;
+    private bool isMoving = false;
+    private bool isWon = false;
+
     void Start()
     {
-        StartBallMove();
+        initialScale = transform.localScale;
+        PrepareBall();
     }
-    void StartBallMove(){    //start the ball moving in all directions
-    float xMove= 1;
-    float yMove= 1;
-    Vector2 direction = new Vector2(xMove, yMove) * speed;
-    rb.linearVelocity= direction;
+
+    void PrepareBall()
+    {
+        isMoving = false;
+        isWon = false;
+        score.isGameWon = false;
+
+        transform.position = new Vector2(0, -3);
+        transform.localScale = initialScale;
+        paddle.position = new Vector2(0, -4);
+        rb.linearVelocity = Vector2.zero;
+    }
+
+    void StartBallMove()
+    {
+        isMoving = true;
+        float xMove = 1f;
+        float yMove = 1f;
+        Vector2 direction = new Vector2(xMove, yMove).normalized * speed;
+        rb.linearVelocity = direction;
     }
 
     void Update()
     {
-        if(transform.position.y<-5)
+        if (!isWon)
         {
-            RestartGame();
+            // Press Space to start once ready
+            if (!isMoving && Input.GetKeyDown(KeyCode.Space))
+            {
+                StartBallMove();
+            }
+
+            // If ball falls past bottom, reset to start position and wait for Space
+            if (transform.position.y < -5f)
+            {
+                RestartGame();
+            }
+        }
+        else
+        {
+            // Game is won: press Space to reset everything
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                RestartGame();
+            }
         }
     }
+
     void RestartGame()
     {
+        score.playerScore = 0;
         grid.CreateGrid();
-        transform.position= new Vector2(0,-3);
-        paddle.transform.position=new Vector2(0,-4);
-        score.playerScore=0;
-        StartBallMove();
+        PrepareBall();
     }
-private void OnCollisionEnter2D(Collision2D collision)
-{
-    if(collision.gameObject.tag == "Block")
+
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        Destroy(collision.gameObject);
-        score.playerScore++;
+        if (collision.gameObject.tag == "Block" && !isWon)
+        {
+            Destroy(collision.gameObject);
+            score.playerScore++;
+            transform.localScale += new Vector3(0.2f, 0.2f, 0f);
+
+            // Check if no blocks are left (accounting for the one just destroyed)
+            if (grid.ActiveBlockCount() <= 1)
+            {
+                isWon = true;
+                isMoving = false;
+                rb.linearVelocity = Vector2.zero;
+                score.isGameWon = true;
+            }
+        }
     }
-}
 }
