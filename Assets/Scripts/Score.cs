@@ -5,16 +5,17 @@ public class Score : MonoBehaviour
 {
     public float playerScore;
     public TextMeshProUGUI scoreText;
+    public bool isGameWon;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     void Update()
     {
-        scoreText.text= "Score: "+playerScore.ToString();
+        if (isGameWon)
+        {
+            scoreText.text = "You won!";
+        }
+        else
+        {
+            scoreText.text = "Score: " + playerScore.ToString();
+        }
     }
 }
