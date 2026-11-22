@@ -150,6 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Score
   playerScore: 0
   scoreText: {fileID: 1492634564}
+  isGameWon: 0
 --- !u!4 &90542254
 Transform:
   m_ObjectHideFlags: 0
@@ -451,7 +452,7 @@ GameObject:
   - component: {fileID: 924608148}
   m_Layer: 0
   m_Name: Boundary (1)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -954,6 +955,8 @@ MonoBehaviour:
   score: {fileID: 90542253}
   paddle: {fileID: 514572216}
   grid: {fileID: 1505257482}
+  scaleStep: 0.2
+  minScale: 0.2
 --- !u!1 &1855680717
 GameObject:
   m_ObjectHideFlags: 0
@@ -966,7 +969,7 @@ GameObject:
   - component: {fileID: 1855680718}
   m_Layer: 0
   m_Name: Boundary (2)
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1044,7 +1047,7 @@ GameObject:
   - component: {fileID: 1874041895}
   m_Layer: 0
   m_Name: Boundary
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
