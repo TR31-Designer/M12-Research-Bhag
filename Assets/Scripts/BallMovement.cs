@@ -6,7 +6,7 @@ public class BallMovement : MonoBehaviour
     public float speed;
     public Score score;
     public Transform paddle;
-    public Grid grid;
+    public BlockGrid grid;
 
     private bool isMoving = false;
     private bool isWon = false;
@@ -71,9 +71,20 @@ public class BallMovement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Block" && !isWon)
+        if (collision.gameObject.CompareTag("Block") && !isWon)
         {
-            Destroy(collision.gameObject);
+            if (collision.collider != null && !collision.collider.enabled)
+            {
+                return;
+            }
+
+            if (collision.collider != null)
+            {
+                collision.collider.enabled = false;
+            }
+
+            GameObject hitBlock = collision.gameObject;
+            Destroy(hitBlock);
             score.playerScore++;
 
             // When the last block is hit, stop the ball and show "You won!"
@@ -83,6 +94,10 @@ public class BallMovement : MonoBehaviour
                 isMoving = false;
                 rb.linearVelocity = Vector2.zero;
                 score.isGameWon = true;
+            }
+            else
+            {
+                grid.SwapBlockLocations(hitBlock);
             }
         }
     }
