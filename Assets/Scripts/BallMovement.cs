@@ -6,7 +6,7 @@ public class BallMovement : MonoBehaviour
     public float speed;
     public Score score;
     public Transform paddle;
-    public Grid grid;
+    public BlockGrid grid;
 
     private bool isMoving = false;
     private bool isWon = false;
