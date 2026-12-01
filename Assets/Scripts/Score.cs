@@ -4,6 +4,7 @@ using UnityEngine;
 public class Score : MonoBehaviour
 {
     public float playerScore;
+    public int winScore = 10;
     public TextMeshProUGUI scoreText;
     public bool isGameWon;
 
@@ -15,7 +16,7 @@ public class Score : MonoBehaviour
         }
         else
         {
-            scoreText.text = "Score: " + playerScore.ToString();
+            scoreText.text = "Score: " + playerScore.ToString() + "/" + winScore.ToString();
         }
     }
 }

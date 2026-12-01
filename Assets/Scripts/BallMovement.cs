@@ -71,18 +71,30 @@ public class BallMovement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Block" && !isWon)
+        if (isWon) return;
+
+        if (collision.transform == paddle || collision.gameObject.CompareTag("Player"))
         {
+            grid.SpawnBlockAtRandomFreeSlot();
+        }
+        else if (collision.gameObject.CompareTag("Block"))
+        {
+            collision.gameObject.SetActive(false);
             Destroy(collision.gameObject);
             score.playerScore++;
 
-            // When the last block is hit, stop the ball and show "You won!"
-            if (grid.ActiveBlockCount() <= 1)
+            // Win once playerScore reaches winScore
+            if (score.playerScore >= score.winScore)
             {
                 isWon = true;
                 isMoving = false;
                 rb.linearVelocity = Vector2.zero;
                 score.isGameWon = true;
+            }
+            else if (grid.ActiveBlockCount() == 0)
+            {
+                // Keep playing if all current blocks are cleared before reaching winScore
+                grid.SpawnBlockAtRandomFreeSlot();
             }
         }
     }
