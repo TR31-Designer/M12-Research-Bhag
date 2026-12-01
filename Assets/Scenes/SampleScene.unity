@@ -149,7 +149,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Score
   playerScore: 0
+  playerLives: 3
   scoreText: {fileID: 1492634564}
+  isGameWon: 0
+  isGameOver: 0
 --- !u!4 &90542254
 Transform:
   m_ObjectHideFlags: 0
@@ -180,7 +183,7 @@ GameObject:
   - component: {fileID: 514572217}
   m_Layer: 0
   m_Name: Paddle
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -954,6 +957,58 @@ MonoBehaviour:
   score: {fileID: 90542253}
   paddle: {fileID: 514572216}
   grid: {fileID: 1505257482}
+  redBallSpawner: {fileID: 1842577493}
+--- !u!1 &1842577492
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1842577494}
+  - component: {fileID: 1842577493}
+  m_Layer: 0
+  m_Name: RedBallSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1842577493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1842577492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9698a13d0265a4e14966a5ccc4d14871, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RedBallSpawner
+  redBallPrefab: {fileID: 2440647622910065711, guid: 9a15cfa6276084cbc934708c373cef2b, type: 3}
+  minX: -7
+  maxX: 7
+  spawnY: 5.5
+  minSpawnInterval: 1
+  maxSpawnInterval: 2.5
+  isSpawningActive: 0
+--- !u!4 &1842577494
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1842577492}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 540, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1855680717
 GameObject:
   m_ObjectHideFlags: 0
@@ -1227,3 +1282,4 @@ SceneRoots:
   - {fileID: 1254776985}
   - {fileID: 90542254}
   - {fileID: 1505257483}
+  - {fileID: 1842577494}

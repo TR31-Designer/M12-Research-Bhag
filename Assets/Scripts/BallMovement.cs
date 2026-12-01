@@ -7,20 +7,41 @@ public class BallMovement : MonoBehaviour
     public Score score;
     public Transform paddle;
     public BlockGrid grid;
+    public RedBallSpawner redBallSpawner;
+    public int startingLives = 3;
 
     private bool isMoving = false;
     private bool isWon = false;
+    private bool isGameOver = false;
 
     void Start()
     {
+        StartNewGame();
+    }
+
+    void StartNewGame()
+    {
+        score.playerScore = 0;
+        score.playerLives = startingLives;
+        score.isGameWon = false;
+        score.isGameOver = false;
+
+        isWon = false;
+        isGameOver = false;
+
+        grid.CreateGrid();
         PrepareBall();
     }
 
     void PrepareBall()
     {
         isMoving = false;
-        isWon = false;
-        score.isGameWon = false;
+
+        if (redBallSpawner != null)
+        {
+            redBallSpawner.isSpawningActive = false;
+            redBallSpawner.ClearAllRedBalls();
+        }
 
         transform.position = new Vector2(0, -3);
         paddle.position = new Vector2(0, -4);
@@ -29,60 +50,114 @@ public class BallMovement : MonoBehaviour
 
     void StartBallMove()
     {
+        if (isWon || isGameOver)
+        {
+            return;
+        }
+
         isMoving = true;
         float xMove = 1f;
         float yMove = 1f;
         Vector2 direction = new Vector2(xMove, yMove).normalized * speed;
         rb.linearVelocity = direction;
+
+        if (redBallSpawner != null)
+        {
+            redBallSpawner.isSpawningActive = true;
+        }
     }
 
     void Update()
     {
-        if (!isWon)
+        if (isWon || isGameOver)
         {
-            // Press Space to launch the ball
-            if (!isMoving && Input.GetKeyDown(KeyCode.Space))
-            {
-                StartBallMove();
-            }
-
-            // Reset if the ball falls below the bottom
-            if (transform.position.y < -5f)
-            {
-                RestartGame();
-            }
-        }
-        else
-        {
-            // Press Space after winning to reset the game
             if (Input.GetKeyDown(KeyCode.Space))
             {
-                RestartGame();
+                StartNewGame();
             }
+            return;
+        }
+
+        // Press Space to launch the ball
+        if (!isMoving && Input.GetKeyDown(KeyCode.Space))
+        {
+            StartBallMove();
+        }
+
+        // Lose a life and reset the white ball if it falls below the bottom
+        if (transform.position.y < -5f)
+        {
+            LoseLife();
         }
     }
 
-    void RestartGame()
+    public void OnPlayerHitByRedBall()
     {
-        score.playerScore = 0;
-        grid.CreateGrid();
-        PrepareBall();
+        if (!isWon && !isGameOver)
+        {
+            SubtractLifeOnly();
+        }
+    }
+
+    void SubtractLifeOnly()
+    {
+        score.playerLives--;
+
+        if (score.playerLives <= 0)
+        {
+            score.playerLives = 0;
+            TriggerGameOver();
+        }
+    }
+
+    void LoseLife()
+    {
+        score.playerLives--;
+
+        if (score.playerLives <= 0)
+        {
+            score.playerLives = 0;
+            TriggerGameOver();
+        }
+        else
+        {
+            PrepareBall();
+        }
+    }
+
+    void TriggerGameOver()
+    {
+        isGameOver = true;
+        isMoving = false;
+        score.isGameOver = true;
+        rb.linearVelocity = Vector2.zero;
+
+        if (redBallSpawner != null)
+        {
+            redBallSpawner.isSpawningActive = false;
+            redBallSpawner.ClearAllRedBalls();
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Block" && !isWon)
+        if (collision.gameObject.tag == "Block" && !isWon && !isGameOver)
         {
             Destroy(collision.gameObject);
             score.playerScore++;
 
-            // When the last block is hit, stop the ball and show "You won!"
             if (grid.ActiveBlockCount() <= 1)
             {
                 isWon = true;
                 isMoving = false;
                 rb.linearVelocity = Vector2.zero;
                 score.isGameWon = true;
+
+                if (redBallSpawner != null)
+                {
+                    redBallSpawner.isSpawningActive = false;
+                    redBallSpawner.ClearAllRedBalls();
+                }
             }
         }
     }
