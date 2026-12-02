@@ -4,6 +4,7 @@ using UnityEngine;
 public class BlockGrid : MonoBehaviour
 {
     public GameObject block;
+    public Transform ball; // Assign your Ball object in the Inspector
     public float spacing;
     public List<GameObject> blocks = new List<GameObject>();
 
@@ -29,6 +30,13 @@ public class BlockGrid : MonoBehaviour
             {
                 GameObject obj = Instantiate(block, Vector2.zero, Quaternion.identity, transform);
                 obj.transform.localPosition = new Vector2(x * spacing, y * spacing);
+
+                Block blockScript = obj.GetComponent<Block>();
+                if (blockScript != null && ball != null)
+                {
+                    blockScript.Initialize(ball);
+                }
+
                 blocks.Add(obj);
             }
         }

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1789941953373173737}
   - component: {fileID: 7694192847333154404}
   - component: {fileID: 3163729705591383757}
+  - component: {fileID: 203918433573316594}
   m_Layer: 0
   m_Name: Block
   m_TagString: Block
@@ -138,3 +139,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &203918433573316594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4006173719698072334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0d74430c3a414652943d6e499ec019a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Blocks

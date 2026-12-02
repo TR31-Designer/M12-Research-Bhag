@@ -150,6 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Score
   playerScore: 0
   scoreText: {fileID: 1492634564}
+  isGameWon: 0
 --- !u!4 &90542254
 Transform:
   m_ObjectHideFlags: 0
@@ -763,6 +764,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grid
   block: {fileID: 4006173719698072334, guid: 1ad4ca5cb7b923840a240d02c9cd9197, type: 3}
+  ball: {fileID: 1533599637}
   spacing: 2
   blocks: []
 --- !u!4 &1505257483
